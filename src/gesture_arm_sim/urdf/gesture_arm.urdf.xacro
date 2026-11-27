@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="gesture_arm">
+
+  <xacro:arg name="namespace" default=""/>
+  <xacro:property name="ns" value="$(arg namespace)"/>
+  <xacro:property name="controllers_file" value="$(find gesture_arm_sim)/config/controllers.yaml"/>
+
+  <material name="dark_metal"><color rgba="0.18 0.20 0.24 1.0"/></material>
+  <material name="blue_link"><color rgba="0.12 0.48 0.88 1.0"/></material>
+  <material name="teal_link"><color rgba="0.14 0.72 0.66 1.0"/></material>
+  <material name="finger_mat"><color rgba="0.96 0.66 0.08 1.0"/></material>
+
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <mass value="8.0"/>
+      <inertia ixx="0.08" ixy="0" ixz="0" iyy="0.08" iyz="0" izz="0.08"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.13" length="0.10"/></geometry>
+      <material name="dark_metal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.13" length="0.10"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="shoulder_pan" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5" upper="1.5" effort="90.0" velocity="2.5"/>
+  </joint>
+
+  <link name="shoulder_link">
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.02"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.065" length="0.12"/></geometry>
+      <material name="blue_link"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.065" length="0.12"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="shoulder_lift" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0 0.12" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.6" upper="1.6" effort="90.0" velocity="2.5"/>
+  </joint>
+
+  <link name="upper_arm_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.015" ixy="0" ixz="0" iyy="0.015" iyz="0" izz="0.004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.14" rpy="0 0 0"/>
+      <geometry><box size="0.06 0.06 0.28"/></geometry>
+      <material name="blue_link"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.14" rpy="0 0 0"/>
+      <geometry><box size="0.06 0.06 0.28"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="elbow_flex" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 0 0.28" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.4" upper="2.2" effort="80.0" velocity="2.5"/>
+  </joint>
+
+  <link name="forearm_link">
+    <inertial>
+      <mass value="0.8"/>
+      <inertia ixx="0.012" ixy="0" ixz="0" iyy="0.012" iyz="0" izz="0.003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.24"/></geometry>
+      <material name="teal_link"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.12" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.24"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="gripper_base"/>
+    <origin xyz="0 0 0.24" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5" upper="2.4" effort="50.0" velocity="2.5"/>
+  </joint>
+
+  <link name="gripper_base">
+    <inertial>
+      <mass value="0.35"/>
+      <inertia ixx="0.004" ixy="0" ixz="0" iyy="0.004" iyz="0" izz="0.004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.08 0.20 0.04"/></geometry>
+      <material name="dark_metal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.02" rpy="0 0 0"/>
+      <geometry><box size="0.08 0.20 0.04"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="finger_left" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="left_jaw"/>
+    <origin xyz="0 0.085 0.04" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.085" effort="70.0" velocity="0.8"/>
+  </joint>
+
+  <link name="left_jaw">
+    <inertial>
+      <mass value="0.10"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.065" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.022 0.13"/></geometry>
+      <material name="finger_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.065" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.022 0.13"/></geometry>
+      <surface><friction><ode><mu>25.0</mu><mu2>25.0</mu2></ode></friction></surface>
+    </collision>
+  </link>
+
+  <joint name="finger_right" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="right_jaw"/>
+    <origin xyz="0 -0.085 0.04" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.085" effort="70.0" velocity="0.8"/>
+  </joint>
+
+  <link name="right_jaw">
+    <inertial>
+      <mass value="0.10"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.065" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.022 0.13"/></geometry>
+      <material name="finger_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.065" rpy="0 0 0"/>
+      <geometry><box size="0.07 0.022 0.13"/></geometry>
+      <surface><friction><ode><mu>25.0</mu><mu2>25.0</mu2></ode></friction></surface>
+    </collision>
+  </link>
+
+  <ros2_control name="GestureArmSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <xacro:macro name="pos_joint" params="name init_pos:=0.0">
+      <joint name="${name}">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${init_pos}</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+    </xacro:macro>
+
+    <xacro:pos_joint name="shoulder_pan" init_pos="0.0"/>
+    <xacro:pos_joint name="shoulder_lift" init_pos="0.45"/>
+    <xacro:pos_joint name="elbow_flex" init_pos="1.25"/>
+    <xacro:pos_joint name="wrist_pitch" init_pos="1.44"/>
+    <xacro:pos_joint name="finger_left" init_pos="0.002"/>
+    <xacro:pos_joint name="finger_right" init_pos="0.002"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <xacro:if value="${len(ns) > 0}">
+        <ros>
+          <namespace>${ns}</namespace>
+        </ros>
+      </xacro:if>
+      <parameters>${controllers_file}</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>

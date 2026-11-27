@@ -1,0 +1,297 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="delivery_car">
+    <pose>0 0 0 0 0 0</pose>
+
+    <link name="base_footprint"/>
+
+    <link name="car_base_link">
+      <pose>0 0 0.04 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.03 0 0 0</pose>
+        <mass>3.5</mass>
+        <inertia>
+          <ixx>0.022</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.032</iyy>
+          <iyz>0</iyz>
+          <izz>0.045</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Chassis main body -->
+      <collision name="chassis_col">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry><box><size>0.36 0.22 0.06</size></box></geometry>
+      </collision>
+      <visual name="chassis_vis">
+        <pose>0 0 0.03 0 0 0</pose>
+        <geometry><box><size>0.36 0.22 0.06</size></box></geometry>
+        <material><ambient>0.15 0.16 0.18 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Upper body shell (Warehouse Yellow) -->
+      <visual name="body_shell">
+        <pose>-0.02 0 0.068 0 0 0</pose>
+        <geometry><box><size>0.30 0.20 0.025</size></box></geometry>
+        <material><ambient>0.95 0.72 0.08 1</ambient><diffuse>0.98 0.76 0.12 1</diffuse></material>
+      </visual>
+
+      <!-- Front hood / cab -->
+      <visual name="front_hood">
+        <pose>0.11 0 0.07 0 0 0</pose>
+        <geometry><box><size>0.10 0.18 0.035</size></box></geometry>
+        <material><ambient>0.15 0.16 0.18 1</ambient><diffuse>0.2 0.22 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Headlights -->
+      <visual name="headlight_l">
+        <pose>0.17 0.06 0.06 0 0 0</pose>
+        <geometry><box><size>0.015 0.04 0.02</size></box></geometry>
+        <material><ambient>1 1 0.8 1</ambient><diffuse>1 1 0.8 1</diffuse><emissive>0.8 0.8 0.5 1</emissive></material>
+      </visual>
+      <visual name="headlight_r">
+        <pose>0.17 -0.06 0.06 0 0 0</pose>
+        <geometry><box><size>0.015 0.04 0.02</size></box></geometry>
+        <material><ambient>1 1 0.8 1</ambient><diffuse>1 1 0.8 1</diffuse><emissive>0.8 0.8 0.5 1</emissive></material>
+      </visual>
+
+      <!-- Flat High-Grip Cargo Platform (top surface at relative z=0.10, absolute z=0.14) -->
+      <!-- Completely unobstructed flat deck allowing robotic gripper jaws to open/close without collisions -->
+      <collision name="cargo_deck_col">
+        <pose>-0.02 0 0.08 0 0 0</pose>
+        <geometry><box><size>0.22 0.20 0.04</size></box></geometry>
+        <surface>
+          <friction><ode><mu>100.0</mu><mu2>100.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="cargo_deck_base">
+        <pose>-0.02 0 0.08 0 0 0</pose>
+        <geometry><box><size>0.22 0.20 0.04</size></box></geometry>
+        <material><ambient>0.12 0.14 0.16 1</ambient><diffuse>0.16 0.18 0.22 1</diffuse></material>
+      </visual>
+
+      <!-- Anti-slip high friction rubber mat with visual drop-zone boundary -->
+      <visual name="cargo_mat_visual">
+        <pose>-0.02 0 0.101 0 0 0</pose>
+        <geometry><box><size>0.18 0.16 0.002</size></box></geometry>
+        <material><ambient>0.08 0.08 0.1 1</ambient><diffuse>0.10 0.10 0.12 1</diffuse></material>
+      </visual>
+      <visual name="cargo_target_cross">
+        <pose>-0.02 0 0.102 0 0 0</pose>
+        <geometry><box><size>0.10 0.10 0.001</size></box></geometry>
+        <material><ambient>0.95 0.72 0.08 1</ambient><diffuse>0.98 0.76 0.12 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Left Drive Wheel -->
+    <link name="left_wheel_link">
+      <pose>0.0 0.13 0.04 -1.5707963 0 0</pose>
+      <inertial>
+        <mass>0.25</mass>
+        <inertia><ixx>0.00015</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00015</iyy><iyz>0</iyz><izz>0.0002</izz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.04</radius><length>0.03</length></cylinder></geometry>
+        <surface><friction><ode><mu>3.0</mu><mu2>3.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><cylinder><radius>0.04</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Right Drive Wheel -->
+    <link name="right_wheel_link">
+      <pose>0.0 -0.13 0.04 -1.5707963 0 0</pose>
+      <inertial>
+        <mass>0.25</mass>
+        <inertia><ixx>0.00015</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00015</iyy><iyz>0</iyz><izz>0.0002</izz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.04</radius><length>0.03</length></cylinder></geometry>
+        <surface><friction><ode><mu>3.0</mu><mu2>3.0</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><cylinder><radius>0.04</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Front Caster -->
+    <link name="front_caster_link">
+      <pose>0.13 0 0.02 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia><ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00002</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.01</mu><mu2>0.01</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Rear Caster -->
+    <link name="rear_caster_link">
+      <pose>-0.13 0 0.02 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia><ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00002</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <surface><friction><ode><mu>0.01</mu><mu2>0.01</mu2></ode></friction></surface>
+      </collision>
+      <visual name="vis">
+        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <material><ambient>0.08 0.08 0.08 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- LiDAR Link and Sensor -->
+    <link name="laser_frame">
+      <pose>0.12 0 0.16 0 0 0</pose>
+      <inertial>
+        <mass>0.12</mass>
+        <inertia><ixx>0.00004</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00004</iyy><iyz>0</iyz><izz>0.00004</izz></inertia>
+      </inertial>
+      <collision name="col">
+        <geometry><cylinder><radius>0.035</radius><length>0.03</length></cylinder></geometry>
+      </collision>
+      <visual name="vis">
+        <geometry><cylinder><radius>0.035</radius><length>0.03</length></cylinder></geometry>
+        <material><ambient>0.85 0.15 0.15 1</ambient><diffuse>0.95 0.2 0.2 1</diffuse></material>
+      </visual>
+      <sensor name="lidar" type="gpu_lidar">
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>10</update_rate>
+        <topic>scan</topic>
+        <gz_frame_id>laser_frame</gz_frame_id>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </link>
+
+    <!-- Camera Link and Sensor -->
+    <link name="camera_link">
+      <pose>0.18 0 0.10 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia><ixx>0.00001</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00001</iyy><iyz>0</iyz><izz>0.00001</izz></inertia>
+      </inertial>
+      <visual name="vis">
+        <geometry><box><size>0.02 0.06 0.025</size></box></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.15 0.15 0.15 1</diffuse></material>
+      </visual>
+      <sensor name="front_camera" type="camera">
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <update_rate>30</update_rate>
+        <topic>camera/image_raw</topic>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+        <camera name="front_camera">
+          <horizontal_fov>1.15</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>15.0</far>
+          </clip>
+          <camera_info_topic>camera/camera_info</camera_info_topic>
+        </camera>
+      </sensor>
+    </link>
+
+    <!-- Fixed and Active Joints -->
+    <joint name="base_joint" type="fixed">
+      <parent>base_footprint</parent>
+      <child>car_base_link</child>
+    </joint>
+
+    <joint name="wheel_left_joint" type="revolute">
+      <parent>car_base_link</parent>
+      <child>left_wheel_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><effort>20.0</effort></limit>
+      </axis>
+    </joint>
+
+    <joint name="wheel_right_joint" type="revolute">
+      <parent>car_base_link</parent>
+      <child>right_wheel_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><effort>20.0</effort></limit>
+      </axis>
+    </joint>
+
+    <joint name="front_caster_joint" type="ball">
+      <parent>car_base_link</parent>
+      <child>front_caster_link</child>
+    </joint>
+
+    <joint name="rear_caster_joint" type="ball">
+      <parent>car_base_link</parent>
+      <child>rear_caster_link</child>
+    </joint>
+
+    <joint name="laser_joint" type="fixed">
+      <parent>car_base_link</parent>
+      <child>laser_frame</child>
+    </joint>
+
+    <joint name="camera_joint" type="fixed">
+      <parent>car_base_link</parent>
+      <child>camera_link</child>
+    </joint>
+
+    <!-- Differential Drive Plugin -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>wheel_left_joint</left_joint>
+      <right_joint>wheel_right_joint</right_joint>
+      <wheel_separation>0.26</wheel_separation>
+      <wheel_radius>0.04</wheel_radius>
+      <max_linear_acceleration>0.8</max_linear_acceleration>
+      <min_linear_acceleration>-0.8</min_linear_acceleration>
+      <max_angular_acceleration>1.8</max_angular_acceleration>
+      <min_angular_acceleration>-1.8</min_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publisher_frequency>30</odom_publisher_frequency>
+      <tf_topic>/tf</tf_topic>
+    </plugin>
+
+    <!-- Joint State Publisher Plugin -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <joint_name>wheel_left_joint</joint_name>
+      <joint_name>wheel_right_joint</joint_name>
+    </plugin>
+
+  </model>
+</sdf>
